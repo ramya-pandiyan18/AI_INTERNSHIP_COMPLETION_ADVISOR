@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Internship Completion Advisor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">✦</span><div><strong>Completion Advisor</strong><small>Student Support & Internship Management</small></div></div>
+  <span class="top-tag">AI & Data Science Project</span>
+</header>
+<main class="container">
+  <section class="welcome">
+    <div><p class="eyebrow">STUDENT DASHBOARD</p><h1>Plan your progress.<br><span>Complete with confidence.</span></h1>
+    <p class="muted">Track tasks, assess completion risk and get practical next steps.</p></div>
+    <div class="welcome-mark">✓</div>
+  </section>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+  {% endwith %}
+
+  <section class="stats">
+    <article class="stat"><span>Overall progress</span><strong>{{ result.progress }}%</strong><div class="progress"><i style="width:{{ result.progress }}%"></i></div></article>
+    <article class="stat"><span>Tasks remaining</span><strong>{{ result.remaining }}</strong><small>out of {{ student.total_tasks }} total tasks</small></article>
+    <article class="stat"><span>Risk assessment</span><strong class="risk-{{ result.risk|lower }}">{{ result.risk }}</strong><small>{{ result.risk_probability }}% model risk estimate</small></article>
+    <article class="stat"><span>Predicted completion</span><strong>{{ result.predicted_completion }}%</strong><small>{{ student.days_left }} days remaining</small></article>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">UPDATE YOUR DETAILS</p><h2>Progress assessment</h2></div><span class="icon">▤</span></div>
+      <form method="post">
+        <label>Student name<input name="name" value="{{ student.name }}" required></label>
+        <label>Project / internship name<input name="project" value="{{ student.project }}" required></label>
+        <div class="form-grid">
+          <label>Total tasks<input type="number" min="1" name="total_tasks" value="{{ student.total_tasks }}" required></label>
+          <label>Completed tasks<input type="number" min="0" name="completed_tasks" value="{{ student.completed_tasks }}" required></label>
+          <label>Days left<input type="number" min="0" name="days_left" value="{{ student.days_left }}" required></label>
+          <label>Study/work hours per day<input type="number" min="0" step="0.5" name="hours_per_day" value="{{ student.hours_per_day }}" required></label>
+          <label>Overdue tasks<input type="number" min="0" name="overdue_tasks" value="{{ student.overdue_tasks }}" required></label>
+          <label>Difficulty<select name="difficulty"><option {% if student.difficulty == 'Easy' %}selected{% endif %}>Easy</option><option {% if student.difficulty == 'Medium' %}selected{% endif %}>Medium</option><option {% if student.difficulty == 'Hard' %}selected{% endif %}>Hard</option></select></label>
+        </div>
+        <label>What challenge are you facing?<textarea name="challenge" rows="3" placeholder="Example: I am finding it difficult to finish testing and documentation.">{{ student.challenge }}</textarea></label>
+        <button class="primary" type="submit">Update progress & get advice <span>→</span></button>
+      </form>
+    </section>
+
+    <section class="panel advice-panel">
+      <div class="panel-heading"><div><p class="eyebrow">PERSONALIZED GUIDANCE</p><h2>Your action plan</h2></div><span class="icon">✧</span></div>
+      <div class="status"><span class="status-dot"></span>{{ result.status }}</div>
+      <p class="muted">Based on your progress, remaining time and task challenges:</p>
+      <ol class="advice-list">{% for tip in result.recommendations %}<li>{{ tip }}</li>{% endfor %}</ol>
+      <div class="callout"><strong>Today's focus</strong><p>Choose the most important unfinished task and complete one measurable part of it.</p></div>
+      <a class="download" href="{{ url_for('report') }}">↓ Download progress report (CSV)</a>
+    </section>
+  </div>
+
+  <section class="panel timeline">
+    <div class="panel-heading"><div><p class="eyebrow">SUGGESTED WORKFLOW</p><h2>Completion roadmap</h2></div></div>
+    <div class="roadmap">
+      <div><b>01</b><strong>Assess</strong><small>Review completed and pending tasks.</small></div>
+      <div><b>02</b><strong>Prioritize</strong><small>Handle urgent and overdue work first.</small></div>
+      <div><b>03</b><strong>Execute</strong><small>Work in focused daily sessions.</small></div>
+      <div><b>04</b><strong>Review</strong><small>Test, document and submit your work.</small></div>
+    </div>
+  </section>
+  <footer>AI Internship Completion Advisor · Built with Python, NLP and Predictive Analytics</footer>
+</main>
+</body>
+</html>

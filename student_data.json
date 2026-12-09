@@ -1,0 +1,11 @@
+{
+  "name": "Student",
+  "project": "AI Internship Completion Advisor",
+  "total_tasks": 10,
+  "completed_tasks": 4,
+  "days_left": 7,
+  "hours_per_day": 2,
+  "overdue_tasks": 1,
+  "difficulty": "Medium",
+  "challenge": "I need help planning my remaining tasks and documentation."
+}
